@@ -1,11 +1,26 @@
 ---
 name: font-allowlist
-description: 字体授权合规与选型。当任务涉及为视频、网页、海报、印刷、Logo、App 界面选择或使用字体，或需要确认某款字体能否商用、能否做网页字体、能否拆子集，或要排查已装字体/存量视频的侵权风险时使用。也用于回答"用什么字体""这个字体能商用吗""网站字体怎么加载"这类问题。触发词：字体、商用字体、免费字体、字库、font-family、@font-face、woff2、子集化、字体授权、字体侵权、律师函、剪映字体、微软雅黑、苹方、思源黑体、Google Fonts、OFL。
+description: 字体授权合规与选型。**做任何含文字的内容前都应加载**——写 CSS/HTML 的 font-family、做视频封面字幕、生成设计稿海报、改别人代码模板时，字体决策已经发生，必须先查白名单，不要凭记忆写字体名。当任务涉及为视频、网页、海报、印刷、Logo、App 界面选择或使用字体，或需要确认某款字体能否商用、能否做网页字体、能否拆子集，或要排查已装字体/存量视频的侵权风险时使用。也用于回答"用什么字体""这个字体能商用吗""网站字体怎么加载"这类问题。触发词：字体、商用字体、免费字体、字库、font-family、@font-face、woff2、子集化、字体授权、字体侵权、律师函、剪映字体、微软雅黑、苹方、思源黑体、Google Fonts、OFL。
 ---
 
 # 字体白名单与授权合规
 
 给视频、网页、设计任务选字体时用。核心原则：**「免费下载」不等于「免费商用」，「系统自带」不等于「可商用」，「软件会员」不等于「字体授权」。**
+
+## 强制检查点（先看这节）
+
+**以下时刻必须停下来查白名单，不要凭记忆写字体名。** 这是本 skill 存在的核心原因——字体决策常常是隐性的，写 CSS 时顺手一句 `font-family`、做视频时用软件默认字体，都是决策点。
+
+| 触发时刻 | 必须做什么 |
+|---|---|
+| **写 `font-family` / `@font-face` / CSS 变量** | 从 `references/css-snippets.md` 抄片段，不要凭记忆写字体名。**绝不能出现苹方、微软雅黑、Arial、Helvetica** |
+| **做视频封面 / 字幕 / 包装** | 明确指定白名单字体。**剪映默认字体是华康金刚黑，不能商用**，必须手动换 |
+| **生成设计稿 / 海报 / 配图** | 文字图层指定白名单字体，不用软件默认 |
+| **用户提到任何具体字体名** | 立刻查 `references/fonts.json` 或跑 `check_font.py`，确认能不能用 |
+| **改别人的代码 / 模板** | 扫一遍现有 `font-family` 声明，非白名单的按对照表替换 |
+| **写文档、PPT、报告** | 同视频场景，系统默认字体也要确认 |
+
+**判断依据不是「用户有没有问字体」**。用户说「做个落地页」「剪个产品视频」「改一下这个 CSS」时，字体决策已经在发生了。
 
 ## 先判断场景
 
@@ -150,7 +165,13 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 
 `UNKNOWN` 不是"安全"，是"不知道"。必须人工确认或直接替换。
 
-## 网页场景：读 references/web-fonts.md
+## 网页场景：写 CSS 先抄 references/css-snippets.md
+
+**写 `font-family` 时不要凭记忆写字体名。** `references/css-snippets.md` 有 10 段可直接复制的片段（正文/标题/代码/混排/@font-face/子集化），全部用白名单字体。
+
+**特别注意可变字体家族名**：Montserrat / Noto Sans SC / Nunito / Space Grotesk 的默认实例是最细字重，CSS 里必须写 `'Montserrat Thin'`、`'Noto Sans SC Thin'` 这样的完整名，写 `'Montserrat'` 匹配不到。字重用 `font-weight` 调，不要靠家族名选。
+
+## 网页原理：读 references/web-fonts.md
 
 要点：
 - 不配 `@font-face`，用户看到的是系统默认字体（雅黑/苹方）——设计白做
@@ -166,7 +187,7 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 1. **盘点**：逐条记录所用字体名（剪映里点文字素材可看字体名）
 2. **脚本扫**：把字体文件丢给 `check_font.py`，或对系统字体全量扫
 3. **分级**：FAIL 立即替换；UNKNOWN 去官网查条款；PASS 保留
-4. **替换**：换成白名单里的同类字体，风格不必牺牲
+4. **替换**：查 `references/danger-list.md` 的「危险字体 → 白名单替代对照表」直接换，不用推理该换什么。苹方/雅黑/Arial/华康金刚黑都有明确对应
 5. **留证**：记录每款字体的授权来源，建立台账
 
 优先级：绑定企业账号的、带链接引流的、涉及电商转化的视频优先排查。
@@ -194,6 +215,7 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 - `references/fonts.json` — 白名单数据（唯一事实来源）
 - `references/web-fonts.md` — 网页字体加载与子集化规范
 - `references/danger-list.md` — 禁用清单、剪映陷阱、律师函应对、存量排查
+- `references/css-snippets.md` — 可直接复制的 CSS 片段库（写 font-family 先抄这里）
 - `references/onboarding.md` — 新增字体的核验流程
 - `scripts/check_font.py` — 字体授权核查工具（依赖 fonttools）
 - `scripts/install_fonts.sh` — 一键下载安装白名单字体
