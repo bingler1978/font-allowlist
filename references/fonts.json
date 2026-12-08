@@ -10,7 +10,6 @@
       "custom": "作者自定义许可，必须逐字阅读原文。"
     }
   },
-
   "latin": [
     {
       "name": "Inter",
@@ -18,10 +17,16 @@
       "source": "https://fonts.google.com/specimen/Inter",
       "repo": "https://github.com/rsms/inter",
       "style": "现代无衬线，UI/正文首选",
-      "use_for": ["web-body", "web-ui", "video-subtitle", "print"],
+      "use_for": [
+        "web-body",
+        "web-ui",
+        "video-subtitle",
+        "print"
+      ],
       "web_subset_ok": true,
       "rfn": "Inter",
-      "note": "可变字体，1 个文件覆盖 100-900 字重，网页友好"
+      "note": "可变字体，1 个文件覆盖 100-900 字重，网页友好",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
     },
     {
       "name": "Montserrat",
@@ -29,10 +34,16 @@
       "source": "https://fonts.google.com/specimen/Montserrat",
       "repo": "https://github.com/JulietaUla/Montserrat",
       "style": "几何无衬线，标题/海报",
-      "use_for": ["video-title", "poster", "web-heading", "logo"],
+      "use_for": [
+        "video-title",
+        "poster",
+        "web-heading",
+        "logo"
+      ],
       "web_subset_ok": true,
       "rfn": "Montserrat",
-      "note": "大标题首选，气质现代"
+      "note": "大标题首选，气质现代",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
     },
     {
       "name": "Oswald",
@@ -40,10 +51,15 @@
       "source": "https://fonts.google.com/specimen/Oswald",
       "repo": "https://github.com/googlefonts/OswaldFont",
       "style": "窄体无衬线，新闻标题/运动感",
-      "use_for": ["video-title", "poster", "web-heading"],
+      "use_for": [
+        "video-title",
+        "poster",
+        "web-heading"
+      ],
       "web_subset_ok": true,
       "rfn": null,
-      "note": "竖向窄长，适合封面大标题和窄空间排版"
+      "note": "竖向窄长，适合封面大标题和窄空间排版",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
     },
     {
       "name": "Bebas Neue",
@@ -51,50 +67,75 @@
       "source": "https://fonts.google.com/specimen/Bebas+Neue",
       "repo": "https://github.com/dharmatype/Bebas-Neue",
       "style": "全大写窄体，冲击感封面",
-      "use_for": ["video-title", "poster"],
+      "use_for": [
+        "video-title",
+        "poster"
+      ],
       "web_subset_ok": true,
       "rfn": "Bebas",
-      "note": "只有大写字母，无小写。封面/大字报式冲击首选"
+      "note": "只有大写字母，无小写。封面/大字报式冲击首选",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf"
     },
     {
       "name": "Anton",
       "license": "OFL",
       "source": "https://fonts.google.com/specimen/Anton",
       "style": "超粗窄体，封面压字",
-      "use_for": ["video-title", "poster"],
+      "use_for": [
+        "video-title",
+        "poster"
+      ],
       "web_subset_ok": true,
       "rfn": "Anton",
-      "note": "笔画极粗，压在照片上仍清晰"
+      "note": "笔画极粗，压在照片上仍清晰",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"
     },
     {
       "name": "Poppins",
       "license": "OFL",
       "source": "https://fonts.google.com/specimen/Poppins",
       "style": "几何无衬线，现代品牌感",
-      "use_for": ["web-heading", "logo", "video-title", "print"],
+      "use_for": [
+        "web-heading",
+        "logo",
+        "video-title",
+        "print"
+      ],
       "web_subset_ok": true,
       "rfn": "Poppins",
-      "note": "字重齐全(100-900)，品牌视觉通用"
+      "note": "字重齐全(100-900)，品牌视觉通用",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf"
     },
     {
       "name": "Playfair Display",
       "license": "OFL",
       "source": "https://fonts.google.com/specimen/Playfair+Display",
       "style": "优雅衬线，品牌/杂志感",
-      "use_for": ["web-heading", "poster", "print", "logo"],
+      "use_for": [
+        "web-heading",
+        "poster",
+        "print",
+        "logo"
+      ],
       "web_subset_ok": true,
       "rfn": "Playfair",
-      "note": "高对比衬线，适合高端/文化类调性"
+      "note": "高对比衬线，适合高端/文化类调性",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
     },
     {
       "name": "Lato",
       "license": "OFL",
       "source": "https://fonts.google.com/specimen/Lato",
       "style": "温暖无衬线，正文",
-      "use_for": ["web-body", "print", "video-subtitle"],
+      "use_for": [
+        "web-body",
+        "print",
+        "video-subtitle"
+      ],
       "web_subset_ok": true,
       "rfn": "Lato",
-      "note": "正文长读舒适"
+      "note": "正文长读舒适",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf"
     },
     {
       "name": "JetBrains Mono",
@@ -102,10 +143,15 @@
       "source": "https://fonts.google.com/specimen/JetBrains+Mono",
       "repo": "https://github.com/JetBrains/JetBrainsMono",
       "style": "等宽，代码/科技感",
-      "use_for": ["web-code", "video-tech", "print"],
+      "use_for": [
+        "web-code",
+        "video-tech",
+        "print"
+      ],
       "web_subset_ok": true,
       "rfn": "JetBrains Mono",
-      "note": "等宽数字，适合数据/技术画面"
+      "note": "等宽数字，适合数据/技术画面",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
     },
     {
       "name": "IBM Plex Sans",
@@ -113,20 +159,31 @@
       "source": "https://fonts.google.com/specimen/IBM+Plex+Sans",
       "repo": "https://github.com/IBM/plex",
       "style": "企业感无衬线",
-      "use_for": ["web-body", "web-ui", "print", "video-subtitle"],
+      "use_for": [
+        "web-body",
+        "web-ui",
+        "print",
+        "video-subtitle"
+      ],
       "web_subset_ok": true,
       "rfn": "Plex",
-      "note": "同族有 Mono/Serif/Condensed 可配对"
+      "note": "同族有 Mono/Serif/Condensed 可配对",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf"
     },
     {
       "name": "Nunito",
       "license": "OFL",
       "source": "https://fonts.google.com/specimen/Nunito",
       "style": "圆润无衬线，亲和",
-      "use_for": ["video-subtitle", "web-body", "poster"],
+      "use_for": [
+        "video-subtitle",
+        "web-body",
+        "poster"
+      ],
       "web_subset_ok": true,
       "rfn": "Nunito",
-      "note": "母婴/美食/生活类调性"
+      "note": "母婴/美食/生活类调性",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
     },
     {
       "name": "Geist",
@@ -134,10 +191,15 @@
       "source": "https://fonts.google.com/specimen/Geist",
       "repo": "https://github.com/vercel/geist-font",
       "style": "现代无衬线，Vercel 出品",
-      "use_for": ["web-ui", "web-heading", "web-body"],
+      "use_for": [
+        "web-ui",
+        "web-heading",
+        "web-body"
+      ],
       "web_subset_ok": true,
       "rfn": "Geist",
-      "note": "前沿感，适合 SaaS/开发者产品"
+      "note": "前沿感，适合 SaaS/开发者产品",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/Geist%5Bwght%5D.ttf"
     },
     {
       "name": "Space Grotesk",
@@ -145,13 +207,18 @@
       "source": "https://fonts.google.com/specimen/Space+Grotesk",
       "repo": "https://github.com/floriankarsten/space-grotesk",
       "style": "几何感无衬线，小字号清晰",
-      "use_for": ["app-ui", "web-ui", "web-heading", "video-tech"],
+      "use_for": [
+        "app-ui",
+        "web-ui",
+        "web-heading",
+        "video-tech"
+      ],
       "web_subset_ok": true,
       "rfn": "Space Grotesk",
-      "note": "补 App/小程序 UI 拉丁字体缺口。几何特征明显，小字号下比 Inter 更有辨识度"
+      "note": "补 App/小程序 UI 拉丁字体缺口。几何特征明显，小字号下比 Inter 更有辨识度",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
     }
   ],
-
   "cjk": [
     {
       "name": "Noto Sans SC / 思源黑体 / Source Han Sans",
@@ -160,69 +227,94 @@
       "repo": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
       "alt_source": "https://github.com/adobe-fonts/source-han-sans",
       "style": "黑体，可变字重，简繁日韩全覆盖",
-      "use_for": ["video-subtitle", "video-title", "web-body", "web-heading", "web-ui", "app-ui", "print", "poster", "logo"],
+      "use_for": [
+        "video-subtitle",
+        "video-title",
+        "web-body",
+        "web-heading",
+        "web-ui",
+        "app-ui",
+        "print",
+        "poster",
+        "logo"
+      ],
       "web_subset_ok": true,
       "rfn": "Source",
-      "note": "中文兜底首选。Noto Sans SC 与思源黑体同源（Google/Adobe 联合开发），字形基本一致，OFL 明确。**唯一可安全做小程序子集化的中文黑体**。GitHub 显示 NOASSERTION 是自动识别问题，实际 LICENSE.txt 明确 OFL，Source 为保留字体名——子集化后必须改名。"
-    },
-    {
-      "name": "Noto Serif SC / 思源宋体 / Source Han Serif",
-      "license": "OFL",
-      "source": "https://fonts.google.com/noto/specimen/Noto+Serif+SC",
-      "repo": "https://github.com/google/fonts/tree/main/ofl/notoserifsc",
-      "alt_source": "https://github.com/adobe-fonts/source-han-serif",
-      "style": "宋体，可变字重",
-      "use_for": ["print", "poster", "web-heading", "logo"],
-      "web_subset_ok": true,
-      "rfn": "Source",
-      "note": "宋体里唯一的开源通用款。同为 OFL，子集化须改名。补 Logo 中文字体缺口。"
+      "note": "中文兜底首选。Noto Sans SC 与思源黑体同源（Google/Adobe 联合开发），字形基本一致，OFL 明确。**唯一可安全做小程序子集化的中文黑体**。GitHub 显示 NOASSERTION 是自动识别问题，实际 LICENSE.txt 明确 OFL，Source 为保留字体名——子集化后必须改名。",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
     },
     {
       "name": "霞鹜文楷 / LXGW WenKai",
       "license": "OFL",
-      "source": "https://github.com/lxgw/LxgwWenKai",
+      "source": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf",
+      "repo": "https://github.com/lxgw/LxgwWenKai",
       "style": "开源楷体，文艺感",
-      "use_for": ["print", "poster", "video-subtitle"],
+      "use_for": [
+        "print",
+        "poster",
+        "video-subtitle"
+      ],
       "web_subset_ok": true,
       "rfn": "LXGW",
-      "note": "注意 NOTICE 中对加密货币钱包 UI 的使用限制。必须在 FONTLOG 记录修改。"
+      "note": "注意 NOTICE 中对加密货币钱包 UI 的使用限制。必须在 FONTLOG 记录修改。",
+      "download": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf"
     },
     {
       "name": "得意黑 / Smiley Sans",
       "license": "OFL",
-      "source": "https://github.com/atelier-anchor/smiley-sans",
+      "source": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip",
+      "repo": "https://github.com/atelier-anchor/smiley-sans",
       "style": "窄斜体标题字，海报感",
-      "use_for": ["poster", "video-title", "web-heading"],
+      "use_for": [
+        "poster",
+        "video-title",
+        "web-heading"
+      ],
       "web_subset_ok": true,
       "rfn": "Smiley Sans",
-      "note": "大标题专用，正文不适用"
+      "note": "大标题专用，正文不适用",
+      "download": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip"
     },
     {
       "name": "站酷高端黑 / ZCOOL QingKe HuangYou",
       "license": "OFL",
-      "source": "https://fonts.google.com/specimen/ZCOOL+QingKe+HuangYou",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
+      "repo": "https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou",
       "style": "标题黑，力量感",
-      "use_for": ["poster", "video-title"],
+      "use_for": [
+        "poster",
+        "video-title"
+      ],
       "web_subset_ok": true,
       "rfn": null,
-      "note": "Google Fonts 收录版为 OFL。站酷官网另有系列，授权需逐款确认"
+      "note": "Google Fonts 收录版为 OFL。站酷官网另有系列，授权需逐款确认",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf"
     },
     {
       "name": "站酷酷黑 / ZCOOL KuaiLe",
       "license": "OFL",
-      "source": "https://fonts.google.com/specimen/ZCOOL+KuaiLe",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+      "repo": "https://github.com/google/fonts/tree/main/ofl/zcoolkuaile",
       "style": "卡通圆润",
-      "use_for": ["poster", "video-title"],
+      "use_for": [
+        "poster",
+        "video-title"
+      ],
       "web_subset_ok": true,
       "rfn": null,
-      "note": "亲子/宠物/好物类调性"
+      "note": "亲子/宠物/好物类调性",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf"
     },
     {
       "name": "阿里巴巴普惠体 / Alibaba PuHuiTi",
       "license": "vendor-free",
       "source": "https://www.alibabafonts.com/",
       "style": "黑体，字重多，覆盖生僻字",
-      "use_for": ["print", "poster", "video-subtitle"],
+      "use_for": [
+        "print",
+        "poster",
+        "video-subtitle"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "官方声明永久免费商用，已符合 GB18030-2022。但非 OFL，条款需逐条核对。**网页/小程序子集化前必须确认条款**。条款核验于 2026-12-08。"
@@ -232,7 +324,11 @@
       "license": "vendor-free",
       "source": "https://developer.huawei.com/consumer/cn/design/resource/",
       "style": "界面字体，等宽数字，6 字重",
-      "use_for": ["app-ui", "video-subtitle", "print"],
+      "use_for": [
+        "app-ui",
+        "video-subtitle",
+        "print"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "许可明确：①软件中须突出显示使用了该字体 ②不得对字体做任何修改 ③不得单独再分发或销售。允许原样随非字体软件嵌入。**小程序子集化属修改，禁止**。条款核验于 2026-12-08。"
@@ -242,7 +338,11 @@
       "license": "vendor-free",
       "source": "https://hyperos.mi.com/font/zh/",
       "style": "现代黑体，10 字重，小字号清晰",
-      "use_for": ["app-ui", "video-subtitle", "print"],
+      "use_for": [
+        "app-ui",
+        "video-subtitle",
+        "print"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "允许嵌入需注明出处；禁止改编和再分发。**小程序/网页子集化属修改，禁止**。条款核验于 2026-12-08。"
@@ -252,7 +352,11 @@
       "license": "vendor-free",
       "source": "https://open.oppomobile.com/",
       "style": "字怀大，现代感强",
-      "use_for": ["poster", "video-title", "app-ui"],
+      "use_for": [
+        "poster",
+        "video-title",
+        "app-ui"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "发布页授权商业使用。随软件分发字库前应另核对应版本条款。子集化有风险。条款核验于 2026-12-08。"
@@ -262,7 +366,10 @@
       "license": "vendor-free",
       "source": "https://www.ziti163.com/",
       "style": "标题黑，新闻感/大字报式封面",
-      "use_for": ["poster", "video-title"],
+      "use_for": [
+        "poster",
+        "video-title"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "免费可商用，但非 OFL。完整授权条款未公开查到，网页使用前须确认。条款核验于 2026-12-08。"
@@ -272,13 +379,16 @@
       "license": "vendor-free",
       "source": "https://www.alibabafonts.com/",
       "style": "粗黑，电商价格/促销",
-      "use_for": ["poster", "video-title", "ecommerce"],
+      "use_for": [
+        "poster",
+        "video-title",
+        "ecommerce"
+      ],
       "web_subset_ok": false,
       "rfn": null,
       "note": "电商价格数字首选"
     }
   ],
-
   "denied": [
     {
       "name": "微软雅黑 / Microsoft YaHei",

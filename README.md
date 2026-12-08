@@ -53,18 +53,25 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 ## 一键安装白名单字体
 
 ```bash
-./scripts/install_fonts.sh --list        # 预览
-./scripts/install_fonts.sh               # 核心 4 款
-./scripts/install_fonts.sh --tier all    # 全部
+./scripts/install_fonts.sh --list          # 预览
+./scripts/install_fonts.sh                 # 核心 3 款
+./scripts/install_fonts.sh --scene video   # 视频场景
+./scripts/install_fonts.sh --tier all      # 全部 20 款
 ```
 
-| 层级 | 内容 |
+| 场景 | 包含 |
 |---|---|
-| **Tier 1** | Inter、Montserrat、Noto Sans SC（=思源黑体）、Noto Serif SC（=思源宋体） |
-| **Tier 2** | 得意黑、JetBrains Mono、霞鹜文楷 |
-| **Tier 3** | Bebas Neue、Oswald、Anton、Space Grotesk |
+| **core**（默认） | Inter、Montserrat、Noto Sans SC |
+| **video** | Bebas Neue、Anton、Oswald、得意黑 |
+| **web** | Geist、IBM Plex Sans、Lato、Playfair Display、Nunito、Poppins、JetBrains Mono |
+| **app** | Space Grotesk |
+| **print** | 霞鹜文楷、站酷高端黑、站酷酷黑 |
 
-全部为 OFL 字体，可商用、可修改、可再分发。中文字体 17-25MB，慢网络下需要数分钟。
+场景模式始终包含 core。全部为 OFL 字体，可商用、可修改、可再分发。
+
+**体积**：拉丁合计约 4.2MB（秒下）；Noto Sans SC 约 17MB、霞鹜文楷约 25MB，慢网络下需数分钟。
+
+**6 款 vendor-free 字体需手动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
 
 ## 核查工具
 

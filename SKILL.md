@@ -37,7 +37,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 **英文标题**：Montserrat、Oswald、Bebas Neue、Anton、Poppins
 **英文正文**：Inter、Lato、IBM Plex Sans、Geist
 **英文等宽**：JetBrains Mono
-**中文兜底**：思源黑体（OFL，7 字重，最安全）
+**中文兜底**：Noto Sans SC（=思源黑体，OFL，唯一可安全做小程序子集化的中文黑体）
 **中文标题**：得意黑（OFL）、站酷高端黑（OFL）、阿里妈妈数黑体（vendor-free，电商价格）
 **中文文艺**：霞鹜文楷（OFL）
 
@@ -67,23 +67,32 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 
 ## 一键安装白名单字体
 
-`scripts/install_fonts.sh` 按优先级下载并安装，全部为 OFL 字体。
+`scripts/install_fonts.sh` 按场景或优先级下载安装，全部为 OFL 字体。
 
 ```bash
-./scripts/install_fonts.sh --list        # 预览将要下载什么
-./scripts/install_fonts.sh               # 装核心 4 款（覆盖 80% 场景）
-./scripts/install_fonts.sh --tier 2      # 追加标题/等宽/文艺
-./scripts/install_fonts.sh --tier all    # 全部
-./scripts/install_fonts.sh --dir ~/Fonts # 只下载不安装
+./scripts/install_fonts.sh --list          # 预览（含 vendor-free 官网指引）
+./scripts/install_fonts.sh                 # Tier 1 核心 3 款
+./scripts/install_fonts.sh --scene video   # 视频场景（core + 视频标题封面）
+./scripts/install_fonts.sh --scene web     # 网页场景
+./scripts/install_fonts.sh --scene app     # 小程序/App 场景
+./scripts/install_fonts.sh --scene print   # 印刷/海报场景
+./scripts/install_fonts.sh --tier all      # 全部 20 款
+./scripts/install_fonts.sh --dir ~/Fonts   # 只下载不安装
 ```
 
-| 层级 | 内容 |
+| 场景 | 包含 |
 |---|---|
-| **Tier 1** | Inter、Montserrat、Noto Sans SC（=思源黑体）、Noto Serif SC（=思源宋体） |
-| **Tier 2** | 得意黑、JetBrains Mono、霞鹜文楷 |
-| **Tier 3** | Bebas Neue、Oswald、Anton、Space Grotesk |
+| **core**（默认） | Inter、Montserrat、Noto Sans SC |
+| **video** | Bebas Neue、Anton、Oswald、得意黑 |
+| **web** | Geist、IBM Plex Sans、Lato、Playfair Display、Nunito、Poppins、JetBrains Mono |
+| **app** | Space Grotesk |
+| **print** | 霞鹜文楷、站酷高端黑、站酷酷黑 |
 
-**注意**：中文字体 17-25MB，慢网络下单个文件可能需要数分钟。脚本已按字体类型设置不同时长上限。
+**场景模式始终包含 core 3 款**，不用重复指定。
+
+**体积参考**：拉丁字体合计约 4.2MB（秒下）；Noto Sans SC 约 17MB、霞鹜文楷约 25MB，慢网络下单个文件可能需要数分钟——脚本已对中文设 900s 超时。仍失败时用浏览器从 Google Fonts 下载更快。
+
+**6 款 vendor-free 字体无法自动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
 
 ## 核查风险：跑脚本
 
