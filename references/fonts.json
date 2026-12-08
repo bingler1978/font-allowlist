@@ -268,7 +268,7 @@
         "落霞孤鶩",
         "LXGW"
       ],
-      "note": "文艺调性楷体。保留字体名 5 个：霞鹜/霞鶩/落霞孤鹜/落霞孤鶩/LXGW。**重要**：OFL 含 [ADDITIONAL PERMISSION]——子集化或转 WOFF/WOFF2 **仅限网页字体投递用途**，且不得作为可安装桌面字体分发（如上架 Google Fonts 等平台）。小程序内嵌属于应用打包而非网页投递，用前建议联系作者 @lxgw 确认。",
+      "note": "文艺调性楷体。保留字体名 5 个：霞鹜/霞鶩/落霞孤鹜/落霞孤鶩/LXGW。子集化/转格式按 OFL 照常允许，但修改后的版本默认须改名。OFL.txt 的 [ADDITIONAL PERMISSION] 是额外放宽：仅为网页字体投递而子集化或转 WOFF/WOFF2 的版本（且不作为可安装桌面字体提供），可继续沿用上述保留字体名。小程序内嵌等其他场景按 OFL 子集化后改名即可，无需联系作者。",
       "download": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf"
     },
     {
