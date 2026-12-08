@@ -1,6 +1,6 @@
 ---
 name: font-allowlist
-description: 字体授权合规与选型。**做任何含文字的内容前都应加载**——写 CSS/HTML 的 font-family、做视频封面字幕、生成设计稿海报、改别人代码模板时，字体决策已经发生，必须先查白名单，不要凭记忆写字体名。当任务涉及为视频、网页、海报、印刷、Logo、App 界面选择或使用字体，或需要确认某款字体能否商用、能否做网页字体、能否拆子集，或要排查已装字体/存量视频的侵权风险时使用。也用于回答"用什么字体""这个字体能商用吗""网站字体怎么加载"这类问题。触发词：字体、商用字体、免费字体、字库、font-family、@font-face、woff2、子集化、字体授权、字体侵权、律师函、剪映字体、微软雅黑、苹方、思源黑体、Google Fonts、OFL。
+description: 字体授权合规与选型。**做任何含文字的内容前都应加载**——写 CSS/HTML 的 font-family、做视频封面字幕、生成设计稿海报、改别人代码模板时，字体决策已经发生，必须先查白名单，不要凭记忆写字体名。当任务涉及为视频、网页、海报、印刷、Logo、App 界面选择或使用字体，或需要确认某款字体能否商用、能否做网页字体、能否拆子集，或要排查已装字体/存量视频/项目代码里的侵权风险时使用。也用于回答"用什么字体""这个字体能商用吗""网站字体怎么加载""扫一下项目里的字体"这类问题。触发词：字体、商用字体、免费字体、字库、font-family、@font-face、woff2、子集化、字体授权、字体侵权、律师函、剪映字体、微软雅黑、苹方、思源黑体、Google Fonts、OFL、字体 lint、扫描字体。
 ---
 
 # 字体白名单与授权合规
@@ -17,7 +17,7 @@ description: 字体授权合规与选型。**做任何含文字的内容前都�
 | **做视频封面 / 字幕 / 包装** | 明确指定白名单字体。**剪映默认字体是华康金刚黑，不能商用**，必须手动换 |
 | **生成设计稿 / 海报 / 配图** | 文字图层指定白名单字体，不用软件默认 |
 | **用户提到任何具体字体名** | 立刻查 `references/fonts.json` 或跑 `check_font.py`，确认能不能用 |
-| **改别人的代码 / 模板** | 扫一遍现有 `font-family` 声明，非白名单的按对照表替换 |
+| **改别人的代码 / 模板** | 跑 `scripts/lint_font.py` 扫现有 `font-family` 声明，非白名单的按对照表替换 |
 | **写文档、PPT、报告** | 同视频场景，系统默认字体也要确认 |
 
 **判断依据不是「用户有没有问字体」**。用户说「做个落地页」「剪个产品视频」「改一下这个 CSS」时，字体决策已经在发生了。
@@ -94,7 +94,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 ./scripts/install_fonts.sh --scene web     # 网页场景
 ./scripts/install_fonts.sh --scene app     # 小程序/App 场景
 ./scripts/install_fonts.sh --scene print   # 印刷/海报场景
-./scripts/install_fonts.sh --tier all      # 全部 20 款
+./scripts/install_fonts.sh --tier all      # 全部 18 款（20 个文件）
 ./scripts/install_fonts.sh --dir ~/Fonts   # 只下载不安装（打包模式）
 ```
 
@@ -167,6 +167,43 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 
 `UNKNOWN` 不是"安全"，是"不知道"。必须人工确认或直接替换。
 
+## 代码里的字体：跑 lint_font.py
+
+`scripts/check_font.py` 查的是**字体文件**，`scripts/lint_font.py` 查的是**代码里写了什么字体**。改别人项目、写完网页、交付前扫一遍，比事后收到律师函便宜。
+
+```bash
+# 扫当前项目
+python3 scripts/lint_font.py
+
+# 指定路径 + 按场景判定（视频/印刷里 system-ui 也算问题）
+python3 scripts/lint_font.py src/ index.html --scene video
+
+# 打印建议替换（不改文件）
+python3 scripts/lint_font.py . --fix
+
+# 直接改写高风险字体（默认留 .bak 备份）
+python3 scripts/lint_font.py . --fix --write
+
+# CI / 程序消费
+python3 scripts/lint_font.py . --json --strict
+```
+
+覆盖的写法：`font-family`、`font` 简写、`--*font*` CSS 变量、HTML `style` 属性、JSX `fontFamily:`、Tailwind 配置 `fontFamily`、Tailwind 任意值 `font-[...]`、`@font-face`（含 `src` 文件是否存在、是否第三方 CDN）、Google Fonts 链接与 `@import`。
+
+判定级别：
+
+| 级别 | 含义 | 例子 |
+|---|---|---|
+| **ERROR** | 命中禁用清单，必须换 | 微软雅黑、苹方、方正/汉仪/华康/造字工房/文鼎/华文、Arial、Helvetica、Times New Roman、站酷高端黑 |
+| **WARN** | 授权未知或厂商免费字体，需人工确认 | 不在白名单的字体、阿里巴巴普惠体 / MiSans / HarmonyOS Sans、`@font-face` 指向缺失文件 |
+| **INFO** | 已知开源但未纳入白名单 | Roboto、Open Sans、Noto Serif SC |
+
+退出码：0 无 ERROR；1 有 ERROR（`--strict` 下有 WARN 也算）；2 用法错误。纯标准库，无需安装依赖。
+
+**改写是安全的**：`--write` 只动 CSS / HTML `style` / JSX `fontFamily` 声明，按声明整体重写并去重，保留原引号风格，注释不动；Tailwind 配置、任意值、Google Fonts 链接、`@font-face` 只报告不改写。
+
+**自定义 `@font-face` 家族名报 WARN 是正常的**：子集化后改名本身就是 OFL 的合规做法，只需用 `check_font.py` 确认源字体文件授权。
+
 ## 网页场景：写 CSS 先抄 references/css-snippets.md
 
 **写 `font-family` 时不要凭记忆写字体名。** `references/css-snippets.md` 有 10 段可直接复制的片段（正文/标题/代码/混排/@font-face/子集化），全部用白名单字体。
@@ -220,4 +257,5 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 - `references/css-snippets.md` — 可直接复制的 CSS 片段库（写 font-family 先抄这里）
 - `references/onboarding.md` — 新增字体的核验流程
 - `scripts/check_font.py` — 字体授权核查工具（依赖 fonttools）
+- `scripts/lint_font.py` — 扫描项目代码里的字体声明（纯标准库）
 - `scripts/install_fonts.sh` — 一键下载安装白名单字体
