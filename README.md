@@ -73,6 +73,39 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 
 **6 款 vendor-free 字体需手动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
 
+## 跨主机：海外节点下载 → 本地安装
+
+国内直连 GitHub raw 常只有几十 KB/s，中文字体 17-25MB 会非常慢。可以在海外主机下载好再拷回来。
+
+**在海外主机：**
+
+```bash
+git clone https://github.com/bingler1978/font-allowlist.git
+cd font-allowlist
+./scripts/install_fonts.sh --tier all --dir ./font-bundle
+tar czf font-bundle.tar.gz font-bundle
+```
+
+打包模式（`--dir`）会额外生成三样东西：
+
+| 文件 | 作用 |
+|---|---|
+| `SHA256SUMS` | 每个字体和许可文件的 SHA256，拷贝后校验用 |
+| `licenses/` | 各字体的 OFL.txt 原文 |
+| `BUNDLE.md` | 包内使用说明 |
+
+**拷回本地后：**
+
+```bash
+./scripts/install_fonts.sh --verify ./font-bundle        # 只校验，不安装
+./scripts/install_fonts.sh --install-from ./font-bundle  # 校验 + 安装到系统字体目录
+./scripts/install_fonts.sh --install-from ./font-bundle --to ~/Fonts  # 装到指定目录，不污染系统
+```
+
+**校验这一步别跳过。** 传输损坏的字体文件不会报错，但渲染时会出现字形异常、缺字、字重错乱。校验失败会中止安装并列出损坏文件；确认文件没问题可加 `--skip-verify` 强行继续。
+
+**为什么打包要带 licenses/**：OFL 要求再分发时保留版权声明和许可文本。字体包在主机之间流转属于再分发，保留许可文件是合规义务，不是可选项。
+
 ## 核查工具
 
 ```bash

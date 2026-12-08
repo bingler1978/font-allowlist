@@ -77,7 +77,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 ./scripts/install_fonts.sh --scene app     # 小程序/App 场景
 ./scripts/install_fonts.sh --scene print   # 印刷/海报场景
 ./scripts/install_fonts.sh --tier all      # 全部 20 款
-./scripts/install_fonts.sh --dir ~/Fonts   # 只下载不安装
+./scripts/install_fonts.sh --dir ~/Fonts   # 只下载不安装（打包模式）
 ```
 
 | 场景 | 包含 |
@@ -93,6 +93,33 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 **体积参考**：拉丁字体合计约 4.2MB（秒下）；Noto Sans SC 约 17MB、霞鹜文楷约 25MB，慢网络下单个文件可能需要数分钟——脚本已对中文设 900s 超时。仍失败时用浏览器从 Google Fonts 下载更快。
 
 **6 款 vendor-free 字体无法自动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
+
+## 跨主机：海外节点下载 → 本地安装
+
+用户在国内直连 GitHub raw 常只有几十 KB/s，中文字体下不动。**遇到这种情况，主动建议走海外节点打包再拷贝**，不要让用户干等。
+
+**海外主机上：**
+
+```bash
+git clone https://github.com/bingler1978/font-allowlist.git
+cd font-allowlist
+./scripts/install_fonts.sh --tier all --dir ./font-bundle
+tar czf font-bundle.tar.gz font-bundle
+```
+
+`--dir` 是打包模式，额外生成 `SHA256SUMS`（每个文件的哈希）、`licenses/`（各字体 OFL.txt 原文）、`BUNDLE.md`（包内说明）。
+
+**拷回本地后：**
+
+```bash
+./scripts/install_fonts.sh --verify ./font-bundle        # 只校验，不安装
+./scripts/install_fonts.sh --install-from ./font-bundle  # 校验 + 装到系统字体目录
+./scripts/install_fonts.sh --install-from ./font-bundle --to ~/Fonts  # 装到指定目录
+```
+
+**校验别跳过**：损坏的字体文件不会报错，但渲染时字形异常、缺字、字重错乱。校验失败会中止并列出损坏文件，确认无碍可加 `--skip-verify`。
+
+**打包必须带 licenses/**：字体包在主机间流转属于再分发，OFL 要求保留版权声明和许可文本。这是合规义务，不是可选项。
 
 ## 核查风险：跑脚本
 
