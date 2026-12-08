@@ -50,6 +50,22 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 2. 协议 3.5 条：作品混用个人素材和商业素材，**整件作品只能按个人用途使用**
 3. 协议 3.4 条：素材拿到其他平台编辑（抠元素、改字形、剪裁），**无法确保仍获授权**
 
+## 一键安装白名单字体
+
+```bash
+./scripts/install_fonts.sh --list        # 预览
+./scripts/install_fonts.sh               # 核心 4 款
+./scripts/install_fonts.sh --tier all    # 全部
+```
+
+| 层级 | 内容 |
+|---|---|
+| **Tier 1** | Inter、Montserrat、Noto Sans SC（=思源黑体）、Noto Serif SC（=思源宋体） |
+| **Tier 2** | 得意黑、JetBrains Mono、霞鹜文楷 |
+| **Tier 3** | Bebas Neue、Oswald、Anton、Space Grotesk |
+
+全部为 OFL 字体，可商用、可修改、可再分发。中文字体 17-25MB，慢网络下需要数分钟。
+
 ## 核查工具
 
 ```bash
@@ -79,7 +95,9 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 │   ├── web-fonts.md              网页字体加载与子集化规范
 │   ├── danger-list.md            禁用清单、剪映陷阱、律师函应对
 │   └── onboarding.md             新增字体的核验流程
-└── scripts/check_font.py         字体授权核查工具
+├── scripts/
+│   ├── check_font.py             字体授权核查工具
+│   └── install_fonts.sh          一键下载安装白名单字体
 ```
 
 ## 维护

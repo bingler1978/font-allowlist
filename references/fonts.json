@@ -138,30 +138,44 @@
       "web_subset_ok": true,
       "rfn": "Geist",
       "note": "前沿感，适合 SaaS/开发者产品"
+    },
+    {
+      "name": "Space Grotesk",
+      "license": "OFL",
+      "source": "https://fonts.google.com/specimen/Space+Grotesk",
+      "repo": "https://github.com/floriankarsten/space-grotesk",
+      "style": "几何感无衬线，小字号清晰",
+      "use_for": ["app-ui", "web-ui", "web-heading", "video-tech"],
+      "web_subset_ok": true,
+      "rfn": "Space Grotesk",
+      "note": "补 App/小程序 UI 拉丁字体缺口。几何特征明显，小字号下比 Inter 更有辨识度"
     }
   ],
 
   "cjk": [
     {
-      "name": "思源黑体 / Source Han Sans / Noto Sans CJK SC",
+      "name": "Noto Sans SC / 思源黑体 / Source Han Sans",
       "license": "OFL",
-      "source": "https://github.com/adobe-fonts/source-han-sans",
-      "alt_source": "https://fonts.google.com/noto/specimen/Noto+Sans+SC",
-      "style": "黑体，7 字重，简繁日韩全覆盖",
-      "use_for": ["video-subtitle", "video-title", "web-body", "web-heading", "print", "poster"],
+      "source": "https://fonts.google.com/noto/specimen/Noto+Sans+SC",
+      "repo": "https://github.com/google/fonts/tree/main/ofl/notosanssc",
+      "alt_source": "https://github.com/adobe-fonts/source-han-sans",
+      "style": "黑体，可变字重，简繁日韩全覆盖",
+      "use_for": ["video-subtitle", "video-title", "web-body", "web-heading", "web-ui", "app-ui", "print", "poster", "logo"],
       "web_subset_ok": true,
       "rfn": "Source",
-      "note": "中文兜底款。GitHub 显示 NOASSERTION 是识别问题，实际 LICENSE.txt 明确 OFL 且 Source 为保留字体名。子集化后必须改名。"
+      "note": "中文兜底首选。Noto Sans SC 与思源黑体同源（Google/Adobe 联合开发），字形基本一致，OFL 明确。**唯一可安全做小程序子集化的中文黑体**。GitHub 显示 NOASSERTION 是自动识别问题，实际 LICENSE.txt 明确 OFL，Source 为保留字体名——子集化后必须改名。"
     },
     {
-      "name": "思源宋体 / Source Han Serif / Noto Serif CJK SC",
+      "name": "Noto Serif SC / 思源宋体 / Source Han Serif",
       "license": "OFL",
-      "source": "https://github.com/adobe-fonts/source-han-serif",
-      "style": "宋体，7 字重",
-      "use_for": ["print", "poster", "web-heading"],
+      "source": "https://fonts.google.com/noto/specimen/Noto+Serif+SC",
+      "repo": "https://github.com/google/fonts/tree/main/ofl/notoserifsc",
+      "alt_source": "https://github.com/adobe-fonts/source-han-serif",
+      "style": "宋体，可变字重",
+      "use_for": ["print", "poster", "web-heading", "logo"],
       "web_subset_ok": true,
       "rfn": "Source",
-      "note": "宋体里唯一的开源通用款，适合长文/国风版式"
+      "note": "宋体里唯一的开源通用款。同为 OFL，子集化须改名。补 Logo 中文字体缺口。"
     },
     {
       "name": "霞鹜文楷 / LXGW WenKai",
@@ -211,7 +225,7 @@
       "use_for": ["print", "poster", "video-subtitle"],
       "web_subset_ok": false,
       "rfn": null,
-      "note": "官方声明永久免费商用，已符合 GB18030-2022。但非 OFL，条款需逐条核对。网页子集化前必须确认条款。"
+      "note": "官方声明永久免费商用，已符合 GB18030-2022。但非 OFL，条款需逐条核对。**网页/小程序子集化前必须确认条款**。条款核验于 2026-12-08。"
     },
     {
       "name": "HarmonyOS Sans",
@@ -221,7 +235,7 @@
       "use_for": ["app-ui", "video-subtitle", "print"],
       "web_subset_ok": false,
       "rfn": null,
-      "note": "许可明确：①软件中须突出显示使用了该字体 ②不得对字体做任何修改 ③不得单独再分发或销售。允许原样随非字体软件嵌入。"
+      "note": "许可明确：①软件中须突出显示使用了该字体 ②不得对字体做任何修改 ③不得单独再分发或销售。允许原样随非字体软件嵌入。**小程序子集化属修改，禁止**。条款核验于 2026-12-08。"
     },
     {
       "name": "MiSans",
@@ -231,7 +245,7 @@
       "use_for": ["app-ui", "video-subtitle", "print"],
       "web_subset_ok": false,
       "rfn": null,
-      "note": "允许嵌入需注明出处；禁止改编和再分发。网页子集化属修改，落在禁止区间。"
+      "note": "允许嵌入需注明出处；禁止改编和再分发。**小程序/网页子集化属修改，禁止**。条款核验于 2026-12-08。"
     },
     {
       "name": "OPPO Sans",
@@ -241,7 +255,7 @@
       "use_for": ["poster", "video-title", "app-ui"],
       "web_subset_ok": false,
       "rfn": null,
-      "note": "发布页授权商业使用。随软件分发字库前应另核对应版本条款。"
+      "note": "发布页授权商业使用。随软件分发字库前应另核对应版本条款。子集化有风险。条款核验于 2026-12-08。"
     },
     {
       "name": "优设标题黑",
@@ -251,7 +265,7 @@
       "use_for": ["poster", "video-title"],
       "web_subset_ok": false,
       "rfn": null,
-      "note": "免费可商用，但非 OFL。网页使用前需确认条款。"
+      "note": "免费可商用，但非 OFL。完整授权条款未公开查到，网页使用前须确认。条款核验于 2026-12-08。"
     },
     {
       "name": "阿里妈妈数黑体",

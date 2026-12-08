@@ -65,6 +65,26 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 2. **协议 3.5 条**：作品里混用个人素材和商业素材，**整件作品只能按个人用途使用**。不能"大部分合规"。
 3. **协议 3.4 条**：把素材拿到其他平台编辑（抠元素、改字形、剪裁），**无法确保仍获得授权**。
 
+## 一键安装白名单字体
+
+`scripts/install_fonts.sh` 按优先级下载并安装，全部为 OFL 字体。
+
+```bash
+./scripts/install_fonts.sh --list        # 预览将要下载什么
+./scripts/install_fonts.sh               # 装核心 4 款（覆盖 80% 场景）
+./scripts/install_fonts.sh --tier 2      # 追加标题/等宽/文艺
+./scripts/install_fonts.sh --tier all    # 全部
+./scripts/install_fonts.sh --dir ~/Fonts # 只下载不安装
+```
+
+| 层级 | 内容 |
+|---|---|
+| **Tier 1** | Inter、Montserrat、Noto Sans SC（=思源黑体）、Noto Serif SC（=思源宋体） |
+| **Tier 2** | 得意黑、JetBrains Mono、霞鹜文楷 |
+| **Tier 3** | Bebas Neue、Oswald、Anton、Space Grotesk |
+
+**注意**：中文字体 17-25MB，慢网络下单个文件可能需要数分钟。脚本已按字体类型设置不同时长上限。
+
 ## 核查风险：跑脚本
 
 `scripts/check_font.py` 读字体文件 name 表，判定 PASS / FAIL / UNKNOWN。
@@ -139,3 +159,4 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 - `references/danger-list.md` — 禁用清单、剪映陷阱、律师函应对、存量排查
 - `references/onboarding.md` — 新增字体的核验流程
 - `scripts/check_font.py` — 字体授权核查工具（依赖 fonttools）
+- `scripts/install_fonts.sh` — 一键下载安装白名单字体
