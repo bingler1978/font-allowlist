@@ -38,18 +38,19 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 **英文正文**：Inter、Lato、IBM Plex Sans、Geist
 **英文等宽**：JetBrains Mono
 **中文兜底**：Noto Sans SC（=思源黑体，OFL，唯一可安全做小程序子集化的中文黑体）
-**中文标题**：得意黑（OFL）、站酷高端黑（OFL）、阿里妈妈数黑体（vendor-free，电商价格）
+**中文标题**：得意黑（OFL）、站酷高端黑（OFL）、站酷酷黑（OFL）
 **中文文艺**：霞鹜文楷（OFL）
 
-### 三类许可的差别（重要）
+### 许可差别（重要）
 
-| 类型 | 代表 | 可商用 | 可修改 | 可拆子集 | 网页子集化 |
-|---|---|---|---|---|---|
-| **OFL** | 思源黑体、Montserrat、霞鹜文楷 | ✅ | ✅ | ✅ | ✅ 但须改名+保留声明 |
-| **Apache/MIT** | 部分 Google Fonts | ✅ | ✅ | ✅ | ✅ |
-| **vendor-free** | HarmonyOS Sans、MiSans、OPPO Sans、阿里普惠体、优设标题黑 | ✅ | ❌ 通常禁止 | ❌ | ❌ 有风险 |
+| 类型 | 可商用 | 可修改 | 可拆子集 | 网页子集化 |
+|---|---|---|---|---|
+| **OFL**（白名单只收这类） | ✅ | ✅ | ✅ | ✅ 但须改名+保留声明 |
+| **Apache/MIT** | ✅ | ✅ | ✅ | ✅ |
 
-**做网页字体优先选 OFL。** 厂商免费字体普遍写死「禁止修改字体软件或其任何组件」，拆子集落在禁止区间。
+**白名单只收 OFL 字体。** 厂商免费字体（手机厂商、电商平台发布的"免费商用"字体）虽然免费，但条款可改版、普遍禁止修改、无法用脚本核查许可字段，**不纳入白名单**。
+
+这类字体的风险详见 `references/danger-list.md` 的「厂商免费字体」章节。用户主动问起某款厂商字体时，去那里查判断依据，不要凭印象回答。
 
 ## 绝不使用的字体
 
@@ -70,7 +71,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 `scripts/install_fonts.sh` 按场景或优先级下载安装，全部为 OFL 字体。
 
 ```bash
-./scripts/install_fonts.sh --list          # 预览（含 vendor-free 官网指引）
+./scripts/install_fonts.sh --list          # 预览
 ./scripts/install_fonts.sh                 # Tier 1 核心 3 款
 ./scripts/install_fonts.sh --scene video   # 视频场景（core + 视频标题封面）
 ./scripts/install_fonts.sh --scene web     # 网页场景
@@ -92,7 +93,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 
 **体积参考**：拉丁字体合计约 4.2MB（秒下）；Noto Sans SC 约 17MB、霞鹜文楷约 25MB，慢网络下单个文件可能需要数分钟——脚本已对中文设 900s 超时。仍失败时用浏览器从 Google Fonts 下载更快。
 
-**6 款 vendor-free 字体无法自动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
+**白名单 18 款全部是 OFL**，脚本可全自动下载，无需手动去厂商官网。
 
 ## 跨主机：海外节点下载 → 本地安装
 
@@ -176,7 +177,7 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 
 **用户问"这个字体能商用吗"** → 用脚本扫字体文件，或查 fonts.json / danger-list。答不出就明说"需要去官网确认"，不要猜。
 
-**用户问"网站字体怎么加载"** → 读 web-fonts.md，给 `@font-face` 示例，提醒子集化改名义务和 vendor-free 的限制。
+**用户问"网站字体怎么加载"** → 读 web-fonts.md，给 `@font-face` 示例，提醒子集化改名义务。
 
 **用户要做视频/网页任务** → 主动提示所用字体必须在白名单内，不要静默使用系统字体。
 
@@ -184,7 +185,7 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 
 - 本 skill 基于字体文件声明字段和公开信息，**不构成法律意见**
 - 涉及大额商业项目、商标注册、公开发行时，建议咨询执业律师
-- 厂商条款会改版，vendor-free 字体的 note 里记了核验日期，使用前建议复查官网
+- 白名单只收 OFL（条款不可撤销、可脚本核查）。厂商免费字体不纳入，风险见 danger-list.md
 - 白名单只覆盖已知字体。团队成员从别处装了新字体会被扫成 `UNKNOWN`，这是要关注的信号
 - 新增字体走 `references/onboarding.md` 的核验流程，不要凭印象添加
 

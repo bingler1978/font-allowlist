@@ -8,7 +8,10 @@
       "Apache-2.0": "Apache License 2.0。允许商用、修改、再分发，需保留版权声明与 NOTICE。",
       "vendor-free": "厂商自定义免费商用许可。允许商用，但条款各异——常见禁止修改、禁止单独再分发。网页子集化通常落在灰色或禁止区间，需逐款核对。",
       "custom": "作者自定义许可，必须逐字阅读原文。"
-    }
+    },
+    "cjk_count": 5,
+    "latin_count": 13,
+    "vendor_free_policy": "白名单只收 OFL 字体。厂商免费字体（vendor-free）条款可改版、普遍禁止修改，不纳入白名单，风险说明见 references/danger-list.md"
   },
   "latin": [
     {
@@ -103,8 +106,11 @@
       ],
       "web_subset_ok": true,
       "rfn": "Poppins",
-      "note": "字重齐全(100-900)，品牌视觉通用",
-      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf"
+      "note": "字重齐全(100-900)，品牌视觉通用 脚本会下载 Bold + Regular 两个字重。",
+      "download": [
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf",
+        "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Regular.ttf"
+      ]
     },
     {
       "name": "Playfair Display",
@@ -304,89 +310,6 @@
       "rfn": null,
       "note": "亲子/宠物/好物类调性",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf"
-    },
-    {
-      "name": "阿里巴巴普惠体 / Alibaba PuHuiTi",
-      "license": "vendor-free",
-      "source": "https://www.alibabafonts.com/",
-      "style": "黑体，字重多，覆盖生僻字",
-      "use_for": [
-        "print",
-        "poster",
-        "video-subtitle"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "官方声明永久免费商用，已符合 GB18030-2022。但非 OFL，条款需逐条核对。**网页/小程序子集化前必须确认条款**。条款核验于 2026-12-08。"
-    },
-    {
-      "name": "HarmonyOS Sans",
-      "license": "vendor-free",
-      "source": "https://developer.huawei.com/consumer/cn/design/resource/",
-      "style": "界面字体，等宽数字，6 字重",
-      "use_for": [
-        "app-ui",
-        "video-subtitle",
-        "print"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "许可明确：①软件中须突出显示使用了该字体 ②不得对字体做任何修改 ③不得单独再分发或销售。允许原样随非字体软件嵌入。**小程序子集化属修改，禁止**。条款核验于 2026-12-08。"
-    },
-    {
-      "name": "MiSans",
-      "license": "vendor-free",
-      "source": "https://hyperos.mi.com/font/zh/",
-      "style": "现代黑体，10 字重，小字号清晰",
-      "use_for": [
-        "app-ui",
-        "video-subtitle",
-        "print"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "允许嵌入需注明出处；禁止改编和再分发。**小程序/网页子集化属修改，禁止**。条款核验于 2026-12-08。"
-    },
-    {
-      "name": "OPPO Sans",
-      "license": "vendor-free",
-      "source": "https://open.oppomobile.com/",
-      "style": "字怀大，现代感强",
-      "use_for": [
-        "poster",
-        "video-title",
-        "app-ui"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "发布页授权商业使用。随软件分发字库前应另核对应版本条款。子集化有风险。条款核验于 2026-12-08。"
-    },
-    {
-      "name": "优设标题黑",
-      "license": "vendor-free",
-      "source": "https://www.ziti163.com/",
-      "style": "标题黑，新闻感/大字报式封面",
-      "use_for": [
-        "poster",
-        "video-title"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "免费可商用，但非 OFL。完整授权条款未公开查到，网页使用前须确认。条款核验于 2026-12-08。"
-    },
-    {
-      "name": "阿里妈妈数黑体",
-      "license": "vendor-free",
-      "source": "https://www.alibabafonts.com/",
-      "style": "粗黑，电商价格/促销",
-      "use_for": [
-        "poster",
-        "video-title",
-        "ecommerce"
-      ],
-      "web_subset_ok": false,
-      "rfn": null,
-      "note": "电商价格数字首选"
     }
   ],
   "denied": [

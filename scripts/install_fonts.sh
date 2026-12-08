@@ -21,8 +21,7 @@
 #   ./install_fonts.sh --install-from ./font-bundle # 校验并安装
 #
 # 全部字体均为 SIL OFL 1.1 授权，可商用、可修改、可再分发。
-# vendor-free 字体（阿里普惠体/HarmonyOS Sans/MiSans 等）无法自动下载，
-# 见 --list 输出的官网指引。
+# 白名单只收 OFL 字体。厂商免费字体不纳入，风险见 references/danger-list.md。
 
 set -uo pipefail
 
@@ -72,15 +71,8 @@ FONTS=(
   "3|print|ZCOOLKuaiLe-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf|站酷酷黑，卡通圆润"
 )
 
-# ── 无法自动下载的 vendor-free 字体（仅提示）──
-VENDOR_HINTS=(
-  "阿里巴巴普惠体|https://www.alibabafonts.com/|电商/印刷，官方声明永久免费商用，非 OFL"
-  "HarmonyOS Sans|https://developer.huawei.com/consumer/cn/design/resource/|App UI，禁止修改→不可子集化"
-  "MiSans|https://hyperos.mi.com/font/zh/|App UI，禁止改编→不可子集化"
-  "OPPO Sans|https://open.oppomobile.com/|标题/海报，禁止修改"
-  "优设标题黑|https://www.ziti163.com/|视频标题，条款未完全公开"
-  "阿里妈妈数黑体|https://www.alibabafonts.com/|电商价格数字"
-)
+# 白名单只收 OFL 字体，不提供厂商免费字体的下载指引——
+# 那些字体条款可改版、普遍禁止修改，风险说明见 references/danger-list.md
 
 # ── 工具函数 ──────────────────────────────────────────────
 sha256_of() {
@@ -250,12 +242,8 @@ if [ "$DRY_RUN" -eq 1 ]; then
   echo
   echo "共 $total 个文件"
   echo
-  echo "── 需手动从官网下载的 vendor-free 字体 ──"
-  for h in "${VENDOR_HINTS[@]}"; do
-    IFS='|' read -r name url note <<< "$h"
-    printf "  %-18s %s\n" "$name" "$url"
-    printf "  %-18s   %s\n" "" "$note"
-  done
+  echo "全部为 OFL 字体，可商用、可修改、可再分发。"
+  echo "厂商免费字体（手机厂商/电商平台）不纳入白名单，原因见 references/danger-list.md"
   exit 0
 fi
 

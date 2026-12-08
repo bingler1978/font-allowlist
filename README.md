@@ -33,9 +33,9 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 |---|---|---|---|---|
 | **OFL** | 思源黑体、Montserrat、霞鹜文楷 | ✅ | ✅ | ✅ 须改名+保留声明 |
 | **Apache/MIT** | 部分 Google Fonts | ✅ | ✅ | ✅ |
-| **vendor-free** | HarmonyOS Sans、MiSans、OPPO Sans、阿里普惠体、优设标题黑 | ✅ | ❌ 通常禁止 | ❌ |
 
-**做网页字体优先选 OFL。** 厂商免费字体普遍写死「禁止修改字体软件或其任何组件」，拆子集落在禁止区间。
+
+**白名单只收 OFL。** 厂商免费字体（手机厂商、电商平台发布）条款可改版、普遍禁止修改、无法脚本核查，不纳入白名单，风险说明见 `references/danger-list.md`。
 
 ### 网页字体的关键点
 
@@ -71,7 +71,7 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 
 **体积**：拉丁合计约 4.2MB（秒下）；Noto Sans SC 约 17MB、霞鹜文楷约 25MB，慢网络下需数分钟。
 
-**6 款 vendor-free 字体需手动下载**（阿里普惠体、HarmonyOS Sans、MiSans、OPPO Sans、优设标题黑、阿里妈妈数黑体），`--list` 会列出官网地址。
+**白名单 18 款全部是 OFL**，脚本可全自动下载。
 
 ## 跨主机：海外节点下载 → 本地安装
 
@@ -144,7 +144,7 @@ python3 scripts/check_font.py ~/Library/Fonts/ --json
 
 新增字体走 `references/onboarding.md` 的核验流程，不要凭印象添加。
 
-厂商条款会改版。`vendor-free` 字体的 `note` 字段记录了核验日期，正式项目用前建议复查官网。
+白名单只收 OFL 字体。OFL 一旦发布不可撤销，且可用 `check_font.py` 读 name 表核查；厂商免费字体两者都不具备。
 
 ## 免责声明
 
