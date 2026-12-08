@@ -174,7 +174,7 @@ body { font-family: var(--font-sans); }
 | `Helvetica` / `Arial` | `'Inter'` |
 | `Times New Roman` | `'Playfair Display'` |
 | `Songti SC` / `Heiti SC`（macOS 自带） | `'Noto Sans SC Thin'` |
-| 剪映默认华康金刚黑 | 得意黑 / 站酷高端黑（视频场景） |
+| 剪映默认华康金刚黑 | 得意黑 / 站酷庆科黄油体（视频场景） |
 
 完整对照表见 `references/danger-list.md`。
 

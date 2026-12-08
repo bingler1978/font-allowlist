@@ -52,9 +52,11 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 **英文标题**：Montserrat、Oswald、Bebas Neue、Anton、Poppins
 **英文正文**：Inter、Lato、IBM Plex Sans、Geist
 **英文等宽**：JetBrains Mono
-**中文兜底**：Noto Sans SC（=思源黑体，OFL，唯一可安全做小程序子集化的中文黑体）
-**中文标题**：得意黑（OFL）、站酷高端黑（OFL）、站酷酷黑（OFL）
+**中文兜底**：Noto Sans SC（=思源黑体，OFL，字重 100-900，小程序内嵌首选）
+**中文标题**：得意黑（OFL）、站酷庆科黄油体（OFL）、站酷快乐体（OFL）
 **中文文艺**：霞鹜文楷（OFL）
+
+> **站酷字体名称陷阱**：白名单里的两款是 Google Fonts 的 OFL 版——**站酷庆科黄油体**（ZCOOL QingKe HuangYou）和**站酷快乐体**（ZCOOL KuaiLe）。站酷官网另发的「站酷高端黑」「站酷酷黑」是**不同字体且非 OFL**，官网限定企业用途仅限自媒体/短视频/直播，其他企业用途需另行授权。别混淆。
 
 ### 许可差别（重要）
 
@@ -102,7 +104,7 @@ python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x[
 | **video** | Bebas Neue、Anton、Oswald、得意黑 |
 | **web** | Geist、IBM Plex Sans、Lato、Playfair Display、Nunito、Poppins、JetBrains Mono |
 | **app** | Space Grotesk |
-| **print** | 霞鹜文楷、站酷高端黑、站酷酷黑 |
+| **print** | 霞鹜文楷、站酷庆科黄油体、站酷快乐体 |
 
 **场景模式始终包含 core 3 款**，不用重复指定。
 

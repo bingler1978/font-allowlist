@@ -27,7 +27,7 @@
         "print"
       ],
       "web_subset_ok": true,
-      "rfn": "Inter",
+      "rfn": null,
       "note": "可变字体，1 个文件覆盖 100-900 字重，网页友好",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
     },
@@ -44,7 +44,7 @@
         "logo"
       ],
       "web_subset_ok": true,
-      "rfn": "Montserrat",
+      "rfn": null,
       "note": "大标题首选，气质现代",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
     },
@@ -75,7 +75,7 @@
         "poster"
       ],
       "web_subset_ok": true,
-      "rfn": "Bebas",
+      "rfn": null,
       "note": "只有大写字母，无小写。封面/大字报式冲击首选",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf"
     },
@@ -89,7 +89,7 @@
         "poster"
       ],
       "web_subset_ok": true,
-      "rfn": "Anton",
+      "rfn": null,
       "note": "笔画极粗，压在照片上仍清晰",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf"
     },
@@ -105,7 +105,7 @@
         "print"
       ],
       "web_subset_ok": true,
-      "rfn": "Poppins",
+      "rfn": null,
       "note": "字重齐全(100-900)，品牌视觉通用 脚本会下载 Bold + Regular 两个字重。",
       "download": [
         "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-Bold.ttf",
@@ -124,7 +124,7 @@
         "logo"
       ],
       "web_subset_ok": true,
-      "rfn": "Playfair",
+      "rfn": "Playfair Display",
       "note": "高对比衬线，适合高端/文化类调性",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
     },
@@ -139,7 +139,7 @@
         "video-subtitle"
       ],
       "web_subset_ok": true,
-      "rfn": "Lato",
+      "rfn": null,
       "note": "正文长读舒适",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf"
     },
@@ -155,7 +155,7 @@
         "print"
       ],
       "web_subset_ok": true,
-      "rfn": "JetBrains Mono",
+      "rfn": null,
       "note": "等宽数字，适合数据/技术画面",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
     },
@@ -172,7 +172,7 @@
         "video-subtitle"
       ],
       "web_subset_ok": true,
-      "rfn": "Plex",
+      "rfn": null,
       "note": "同族有 Mono/Serif/Condensed 可配对",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/IBMPlexSans%5Bwdth%2Cwght%5D.ttf"
     },
@@ -187,7 +187,7 @@
         "poster"
       ],
       "web_subset_ok": true,
-      "rfn": "Nunito",
+      "rfn": null,
       "note": "母婴/美食/生活类调性",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
     },
@@ -203,7 +203,7 @@
         "web-body"
       ],
       "web_subset_ok": true,
-      "rfn": "Geist",
+      "rfn": null,
       "note": "前沿感，适合 SaaS/开发者产品",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/Geist%5Bwght%5D.ttf"
     },
@@ -220,7 +220,7 @@
         "video-tech"
       ],
       "web_subset_ok": true,
-      "rfn": "Space Grotesk",
+      "rfn": null,
       "note": "补 App/小程序 UI 拉丁字体缺口。几何特征明显，小字号下比 Inter 更有辨识度",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
     }
@@ -246,7 +246,7 @@
       ],
       "web_subset_ok": true,
       "rfn": "Source",
-      "note": "中文兜底首选。Noto Sans SC 与思源黑体同源（Google/Adobe 联合开发），字形基本一致，OFL 明确。**唯一可安全做小程序子集化的中文黑体**。GitHub 显示 NOASSERTION 是自动识别问题，实际 LICENSE.txt 明确 OFL，Source 为保留字体名——子集化后必须改名。",
+      "note": "中文兜底款。OFL.txt 版权行声明 `with Reserved Font Name 'Source'`，子集化后必须改名（文件名+名称表+CSS font-family 三处）。可用于网页字体与小程序内嵌（OFL 允许修改与再分发）。",
       "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
     },
     {
@@ -261,8 +261,14 @@
         "video-subtitle"
       ],
       "web_subset_ok": true,
-      "rfn": "LXGW",
-      "note": "注意 NOTICE 中对加密货币钱包 UI 的使用限制。必须在 FONTLOG 记录修改。",
+      "rfn": [
+        "霞鹜",
+        "霞鶩",
+        "落霞孤鹜",
+        "落霞孤鶩",
+        "LXGW"
+      ],
+      "note": "文艺调性楷体。保留字体名 5 个：霞鹜/霞鶩/落霞孤鹜/落霞孤鶩/LXGW。**重要**：OFL 含 [ADDITIONAL PERMISSION]——子集化或转 WOFF/WOFF2 **仅限网页字体投递用途**，且不得作为可安装桌面字体分发（如上架 Google Fonts 等平台）。小程序内嵌属于应用打包而非网页投递，用前建议联系作者 @lxgw 确认。",
       "download": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf"
     },
     {
@@ -277,12 +283,15 @@
         "web-heading"
       ],
       "web_subset_ok": true,
-      "rfn": "Smiley Sans",
-      "note": "大标题专用，正文不适用",
+      "rfn": [
+        "Smiley",
+        "得意黑"
+      ],
+      "note": "窄斜体标题，视频封面海报感。保留字体名：Smiley、得意黑（OFL 用尖括号声明）。子集化后必须改名。可用于网页字体与小程序内嵌。",
       "download": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip"
     },
     {
-      "name": "站酷高端黑 / ZCOOL QingKe HuangYou",
+      "name": "站酷庆科黄油体 / ZCOOL QingKe HuangYou",
       "license": "OFL",
       "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
       "repo": "https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou",
@@ -293,11 +302,12 @@
       ],
       "web_subset_ok": true,
       "rfn": null,
-      "note": "Google Fonts 收录版为 OFL。站酷官网另有系列，授权需逐款确认",
-      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf"
+      "note": "Google Fonts OFL 版本，字体 name 表中文名为「站酷庆科黄油体」。**与站酷官网发布的「站酷高端黑」是不同字体**——后者非 OFL，官网限定企业用途仅限自媒体/短视频/直播，其他企业用途需另行授权。本白名单只收录 OFL 版。OFL.txt 未声明保留字体名。",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf",
+      "alt_name": "注意：不是站酷官网的「站酷高端黑」"
     },
     {
-      "name": "站酷酷黑 / ZCOOL KuaiLe",
+      "name": "站酷快乐体 / ZCOOL KuaiLe",
       "license": "OFL",
       "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
       "repo": "https://github.com/google/fonts/tree/main/ofl/zcoolkuaile",
@@ -308,8 +318,9 @@
       ],
       "web_subset_ok": true,
       "rfn": null,
-      "note": "亲子/宠物/好物类调性",
-      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf"
+      "note": "Google Fonts OFL 版本，官方名为「ZCOOL KuaiLe / 站酷快乐体」。**与站酷官网发布的「站酷酷黑」是不同字体**——后者非 OFL，官网限定企业用途仅限自媒体/短视频/直播，其他企业用途需另行授权。本白名单只收录 OFL 版。OFL.txt 未声明保留字体名。",
+      "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+      "alt_name": "注意：不是站酷官网的「站酷酷黑」"
     }
   ],
   "denied": [

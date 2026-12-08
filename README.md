@@ -65,7 +65,7 @@ ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
 | **video** | Bebas Neue、Anton、Oswald、得意黑 |
 | **web** | Geist、IBM Plex Sans、Lato、Playfair Display、Nunito、Poppins、JetBrains Mono |
 | **app** | Space Grotesk |
-| **print** | 霞鹜文楷、站酷高端黑、站酷酷黑 |
+| **print** | 霞鹜文楷、站酷庆科黄油体、站酷快乐体 |
 
 场景模式始终包含 core。全部为 OFL 字体，可商用、可修改、可再分发。
 

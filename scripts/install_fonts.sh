@@ -44,7 +44,7 @@ FONTS=(
   # ── 核心：覆盖 80% 场景 ──
   "1|core|Inter.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf|Inter 可变字体，网页正文/UI 首选"
   "1|core|Montserrat.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf|Montserrat 可变字体，视频标题/封面首选"
-  "1|core|NotoSansSC.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf|Noto Sans SC 可变字体（=思源黑体），中文兜底，唯一可安全做小程序子集化的中文黑体"
+  "1|core|NotoSansSC.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf|Noto Sans SC 可变字体（=思源黑体），中文兜底，字重 100-900，小程序内嵌首选"
 
   # ── 视频标题与封面 ──
   "2|video|BebasNeue-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/bebasneue/BebasNeue-Regular.ttf|Bebas Neue，全大写窄体，冲击感封面"
@@ -67,8 +67,8 @@ FONTS=(
 
   # ── 印刷 / 海报 ──
   "3|print|LXGWWenKai-Regular.ttf|https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf|霞鹜文楷 Regular，文艺调性"
-  "3|print|ZCOOLQingKeHuangYou-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf|站酷高端黑，标题力量感"
-  "3|print|ZCOOLKuaiLe-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf|站酷酷黑，卡通圆润"
+  "3|print|ZCOOLQingKeHuangYou-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolqingkehuangyou/ZCOOLQingKeHuangYou-Regular.ttf|站酷庆科黄油体（OFL，Google Fonts 版，非站酷官网「站酷高端黑」）"
+  "3|print|ZCOOLKuaiLe-Regular.ttf|https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf|站酷快乐体（OFL，Google Fonts 版，非站酷官网「站酷酷黑」）"
 )
 
 # 白名单只收 OFL 字体，不提供厂商免费字体的下载指引——
