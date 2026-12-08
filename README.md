@@ -1,0 +1,97 @@
+# font-allowlist
+
+字体授权合规与选型 skill。给 AI Agent 用，覆盖视频、网页、App、海报、印刷、Logo 场景。
+
+## 为什么需要
+
+三个常见误区：
+
+- **「免费下载」≠「免费商用」** —— 很多字体个人免费、商用收费
+- **「系统自带」≠「可商用」** —— 微软雅黑、苹方、macOS 的 Songti SC / Heiti SC 商用均需授权
+- **「软件会员」≠「字体授权」** —— 剪映会员不等于内嵌字体的商用授权
+
+## 安装
+
+```bash
+# 装到共享源（推荐，多 Agent 共用）
+git clone https://github.com/bingler1978/font-allowlist.git ~/.agents/skills/font-allowlist
+
+# WorkBuddy
+ln -s ~/.agents/skills/font-allowlist ~/.workbuddy/skills/font-allowlist
+
+# Claude Code
+ln -s ~/.agents/skills/font-allowlist ~/.claude/skills/font-allowlist
+```
+
+装好后，Agent 遇到「用什么字体」「这个字体能商用吗」「网站字体怎么加载」会自动加载本 skill。
+
+## 核心结论
+
+### 三类许可
+
+| 类型 | 代表 | 可商用 | 可修改 | 可拆子集 |
+|---|---|---|---|---|
+| **OFL** | 思源黑体、Montserrat、霞鹜文楷 | ✅ | ✅ | ✅ 须改名+保留声明 |
+| **Apache/MIT** | 部分 Google Fonts | ✅ | ✅ | ✅ |
+| **vendor-free** | HarmonyOS Sans、MiSans、OPPO Sans、阿里普惠体、优设标题黑 | ✅ | ❌ 通常禁止 | ❌ |
+
+**做网页字体优先选 OFL。** 厂商免费字体普遍写死「禁止修改字体软件或其任何组件」，拆子集落在禁止区间。
+
+### 网页字体的关键点
+
+- 不配 `@font-face`，用户看到的是系统默认字体（雅黑/苹方）—— 设计白做
+- 必须加 `font-display: swap`，否则加载期间文字不可见
+- 转 WOFF2 压缩**不算**修改，可保留原名（原始数据不变 + 元数据完整）
+- 拆子集**一定算**修改 → 有 RFN 必须改名（文件名 + 内部名称表 + CSS `font-family` 三处一致）+ 保留 OFL.txt
+
+### 剪映的三个坑
+
+1. 会员 ≠ 字体授权。默认字体华康金刚黑，官方曾确认不支持商用
+2. 协议 3.5 条：作品混用个人素材和商业素材，**整件作品只能按个人用途使用**
+3. 协议 3.4 条：素材拿到其他平台编辑（抠元素、改字形、剪裁），**无法确保仍获授权**
+
+## 核查工具
+
+```bash
+# 核查单个文件
+python3 scripts/check_font.py /path/to/font.ttf
+
+# 扫描 macOS 系统字体，只看中文
+python3 scripts/check_font.py --system --cjk-only
+
+# 只看有问题的
+python3 scripts/check_font.py --system --fail-only
+
+# 输出 JSON（供 CI 消费）
+python3 scripts/check_font.py ~/Library/Fonts/ --json
+```
+
+判定：`PASS`（OFL/Apache/MIT 或白名单命中）/ `FAIL`（命中高风险厂商）/ `UNKNOWN`（无许可字段，需人工核实）。
+
+依赖：`pip install fonttools`
+
+## 文件结构
+
+```
+├── SKILL.md                      总入口：场景路由 + 许可分类 + 选型
+├── references/
+│   ├── fonts.json                白名单数据（唯一事实来源）
+│   ├── web-fonts.md              网页字体加载与子集化规范
+│   ├── danger-list.md            禁用清单、剪映陷阱、律师函应对
+│   └── onboarding.md             新增字体的核验流程
+└── scripts/check_font.py         字体授权核查工具
+```
+
+## 维护
+
+新增字体走 `references/onboarding.md` 的核验流程，不要凭印象添加。
+
+厂商条款会改版。`vendor-free` 字体的 `note` 字段记录了核验日期，正式项目用前建议复查官网。
+
+## 免责声明
+
+本 skill 基于字体文件声明字段和公开信息整理，**不构成法律意见**。涉及大额商业项目、商标注册、公开发行时，请咨询执业律师。
+
+## License
+
+MIT

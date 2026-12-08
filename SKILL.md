@@ -1,0 +1,141 @@
+---
+name: font-allowlist
+description: 字体授权合规与选型。当任务涉及为视频、网页、海报、印刷、Logo、App 界面选择或使用字体，或需要确认某款字体能否商用、能否做网页字体、能否拆子集，或要排查已装字体/存量视频的侵权风险时使用。也用于回答"用什么字体""这个字体能商用吗""网站字体怎么加载"这类问题。触发词：字体、商用字体、免费字体、字库、font-family、@font-face、woff2、子集化、字体授权、字体侵权、律师函、剪映字体、微软雅黑、苹方、思源黑体、Google Fonts、OFL。
+---
+
+# 字体白名单与授权合规
+
+给视频、网页、设计任务选字体时用。核心原则：**「免费下载」不等于「免费商用」，「系统自带」不等于「可商用」，「软件会员」不等于「字体授权」。**
+
+## 先判断场景
+
+不同场景的字体机制完全不同，先确定在哪个场景：
+
+| 场景 | 字体怎么到达终端 | 关键约束 |
+|---|---|---|
+| **视频 / 海报 / 印刷** | 装到本机，渲染成像素输出 | 用户不下载字体；但所用字体必须有商用授权 |
+| **网页** | 浏览器下载字体文件到用户机器 | 必须配 `@font-face`；中文字体需子集化（触发改名义务） |
+| **App / 游戏内嵌** | 打包进应用 | OFL 允许；厂商字体需逐条确认 |
+| **Logo / 商标注册** | 单独使用字形 | 很多免费字体**不覆盖商标注册**，需另行确认 |
+
+## 选字体：查白名单
+
+白名单在 `references/fonts.json`，是唯一事实来源。**只从白名单里选。**
+
+快速查询：
+
+```bash
+# 看全部拉丁字体
+python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x['name']:32} {x['license']:12} {','.join(x['use_for'])}\") for x in d['latin']]"
+
+# 看全部中文字体
+python3 -c "import json;d=json.load(open('references/fonts.json'));[print(f\"{x['name']:40} {x['license']:12} web_subset={x['web_subset_ok']}\") for x in d['cjk']]"
+```
+
+### 常用推荐（省事版）
+
+**英文标题**：Montserrat、Oswald、Bebas Neue、Anton、Poppins
+**英文正文**：Inter、Lato、IBM Plex Sans、Geist
+**英文等宽**：JetBrains Mono
+**中文兜底**：思源黑体（OFL，7 字重，最安全）
+**中文标题**：得意黑（OFL）、站酷高端黑（OFL）、阿里妈妈数黑体（vendor-free，电商价格）
+**中文文艺**：霞鹜文楷（OFL）
+
+### 三类许可的差别（重要）
+
+| 类型 | 代表 | 可商用 | 可修改 | 可拆子集 | 网页子集化 |
+|---|---|---|---|---|---|
+| **OFL** | 思源黑体、Montserrat、霞鹜文楷 | ✅ | ✅ | ✅ | ✅ 但须改名+保留声明 |
+| **Apache/MIT** | 部分 Google Fonts | ✅ | ✅ | ✅ | ✅ |
+| **vendor-free** | HarmonyOS Sans、MiSans、OPPO Sans、阿里普惠体、优设标题黑 | ✅ | ❌ 通常禁止 | ❌ | ❌ 有风险 |
+
+**做网页字体优先选 OFL。** 厂商免费字体普遍写死「禁止修改字体软件或其任何组件」，拆子集落在禁止区间。
+
+## 绝不使用的字体
+
+完整清单见 `references/danger-list.md`。速记版：
+
+- **付费字库**：方正系、汉仪系、华康系、造字工房、文鼎系、华文系、蒙纳
+- **系统自带**：微软雅黑、苹方、macOS 的 Songti SC / Heiti SC、Arial Unicode MS
+- **剪映内嵌**带 `Aa` 前缀或厂商标识的字体
+
+### 剪映的三个坑
+
+1. **会员 ≠ 字体授权。** 剪映默认字体是华康金刚黑，官方曾确认不支持商用。
+2. **协议 3.5 条**：作品里混用个人素材和商业素材，**整件作品只能按个人用途使用**。不能"大部分合规"。
+3. **协议 3.4 条**：把素材拿到其他平台编辑（抠元素、改字形、剪裁），**无法确保仍获得授权**。
+
+## 核查风险：跑脚本
+
+`scripts/check_font.py` 读字体文件 name 表，判定 PASS / FAIL / UNKNOWN。
+
+```bash
+# 核查单个文件
+python3 scripts/check_font.py /path/to/font.ttf
+
+# 核查目录
+python3 scripts/check_font.py ~/Library/Fonts/
+
+# 扫描 macOS 系统字体，只看中文
+python3 scripts/check_font.py --system --cjk-only
+
+# 只看有问题的
+python3 scripts/check_font.py --system --fail-only
+
+# 输出 JSON（供 CI 或程序消费）
+python3 scripts/check_font.py ~/Library/Fonts/ --json
+```
+
+判定逻辑：
+- **FAIL** — 命中高风险厂商标识（方正/汉仪/华康/造字工房/文鼎/华文/蒙纳/雅黑/苹方）
+- **PASS** — 许可字段声明为 OFL/Apache/MIT/BSD/GPL，或白名单命中
+- **UNKNOWN** — 无许可字段或非已知协议，需人工核实
+
+`UNKNOWN` 不是"安全"，是"不知道"。必须人工确认或直接替换。
+
+## 网页场景：读 references/web-fonts.md
+
+要点：
+- 不配 `@font-face`，用户看到的是系统默认字体（雅黑/苹方）——设计白做
+- 必须加 `font-display: swap`，否则字体加载期间文字不可见
+- 转 WOFF2 压缩**不算**修改，可保留原名（前提：原始数据不变、元数据完整）
+- 拆子集**一定算**修改 → 有 RFN 必须改名（文件名 + 内部名称表 + CSS font-family 三处一致）+ 保留 OFL.txt
+- 网站条款不能收紧 OFL（可以防盗链，但不能宣称别人不能按 OFL 使用）
+
+## 存量排查流程
+
+拿到一堆旧视频/设计稿要查风险时：
+
+1. **盘点**：逐条记录所用字体名（剪映里点文字素材可看字体名）
+2. **脚本扫**：把字体文件丢给 `check_font.py`，或对系统字体全量扫
+3. **分级**：FAIL 立即替换；UNKNOWN 去官网查条款；PASS 保留
+4. **替换**：换成白名单里的同类字体，风格不必牺牲
+5. **留证**：记录每款字体的授权来源，建立台账
+
+优先级：绑定企业账号的、带链接引流的、涉及电商转化的视频优先排查。
+
+## 回答用户问题时的做法
+
+**用户问"用什么字体"** → 先问场景（视频/网页/印刷/Logo）和调性，再从白名单推荐 2-3 款，说明各自许可和限制。
+
+**用户问"这个字体能商用吗"** → 用脚本扫字体文件，或查 fonts.json / danger-list。答不出就明说"需要去官网确认"，不要猜。
+
+**用户问"网站字体怎么加载"** → 读 web-fonts.md，给 `@font-face` 示例，提醒子集化改名义务和 vendor-free 的限制。
+
+**用户要做视频/网页任务** → 主动提示所用字体必须在白名单内，不要静默使用系统字体。
+
+## 边界
+
+- 本 skill 基于字体文件声明字段和公开信息，**不构成法律意见**
+- 涉及大额商业项目、商标注册、公开发行时，建议咨询执业律师
+- 厂商条款会改版，vendor-free 字体的 note 里记了核验日期，使用前建议复查官网
+- 白名单只覆盖已知字体。团队成员从别处装了新字体会被扫成 `UNKNOWN`，这是要关注的信号
+- 新增字体走 `references/onboarding.md` 的核验流程，不要凭印象添加
+
+## 文件
+
+- `references/fonts.json` — 白名单数据（唯一事实来源）
+- `references/web-fonts.md` — 网页字体加载与子集化规范
+- `references/danger-list.md` — 禁用清单、剪映陷阱、律师函应对、存量排查
+- `references/onboarding.md` — 新增字体的核验流程
+- `scripts/check_font.py` — 字体授权核查工具（依赖 fonttools）
